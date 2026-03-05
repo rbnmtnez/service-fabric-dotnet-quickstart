@@ -20,6 +20,6 @@
                                     AzureActiveDirectory="true"
                                     ServerCertThumbprint="0123456789012345678901234567890123456789" />
   -->
-  <ClusterConnectionParameters />
+  <ClusterConnectionParameters ConnectionEndpoint="mytestcluster.northeurope.cloudapp.azure.com:19000" ServerCertThumbprint="5AEAB2C0C49355E9367859E1D73D9FBF2ED99058" X509Credential="true" FindType="FindByThumbprint" FindValue="5AEAB2C0C49355E9367859E1D73D9FBF2ED99058" StoreLocation="CurrentUser" StoreName="My" />
   <ApplicationParameterFile Path="..\ApplicationParameters\Cloud.xml" />
 </PublishProfile>
