@@ -48,14 +48,14 @@ namespace VotingWeb.Controllers
                 string proxyUrl =
                     $"{proxyAddress}/api/VoteData?PartitionKey={((Int64RangePartitionInformation) partition.PartitionInformation).LowKey}&PartitionKind=Int64Range";
 
-                using HttpResponseMessage response = await this.httpClient.GetAsync(proxyUrl);
-                
-                if (response.StatusCode != System.Net.HttpStatusCode.OK)
-                {
-                    continue;
-                }
+                    using HttpResponseMessage response = await this.httpClient.GetAsync(proxyUrl);
 
-                result.AddRange(JsonConvert.DeserializeObject<List<KeyValuePair<string, int>>>(await response.Content.ReadAsStringAsync()));
+                    if (response.StatusCode != System.Net.HttpStatusCode.OK)
+                    {
+                        continue;
+                    }
+
+                    result.AddRange(JsonConvert.DeserializeObject<List<KeyValuePair<string, int>>>(await response.Content.ReadAsStringAsync()));
             }
 
             return this.Json(result);
